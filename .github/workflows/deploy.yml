@@ -76,4 +76,4 @@ jobs:
           SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
 
       - name: Restart application
-        run: ssh staging 'cd ./alarmy && ./scripts/restart.sh'
+        run: ssh -T staging

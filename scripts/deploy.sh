@@ -3,6 +3,8 @@
 # Exit on error
 set -eo pipefail
 
+cd "$(dirname "$(readlink -f "$0")")/.."
+
 # Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
