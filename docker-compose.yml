@@ -3,8 +3,6 @@ services:
     container_name: alarmy_backend
     image: ghcr.io/erlingh99/alarmy:latest
     platform: linux/arm64
-    dns:
-      - ${DNS_IP}
     networks:
       - proxy
     volumes:

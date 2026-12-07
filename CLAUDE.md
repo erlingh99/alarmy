@@ -79,7 +79,7 @@ docker compose up -d --build
 ## CI (`.github/workflows/`)
 
 - `pr-checks.yml`: runs backend (`ty check`, `ruff check`, `pytest`), frontend (`tsc`, `eslint`, `vitest`), and embedded (`cargo check`, `cargo clippy`) independently — mirror these when validating changes locally.
-- `deploy.yml`: on push to `main`, builds the multi-arch (arm64) Docker image, pushes to GHCR, then SSHes over Tailscale to a staging host and runs `scripts/restart.sh` (which does `docker compose down` then a `git pull` + `docker compose up -d --build` deploy loop).
+- `deploy.yml`: on push to `main`, builds+pushes the arm64 Docker image to GHCR, then SSHes over Tailscale to the staging host, which runs `scripts/restart.sh`. The SSH key in the `STAGING_SSH_KEY` secret is pinned on the host to a forced command (`command="/opt/alarmy/scripts/restart.sh",restrict,from=<Tailscale ranges>` in the `deploy` user's `authorized_keys`), so the workflow just runs `ssh -T staging` and the key can run nothing else; each app has its own key. `restart.sh` runs `stop.sh` (`docker compose down`) then `deploy.sh` (`git pull` + `docker compose pull` + `up -d` + health check); the scripts resolve paths from their own location and `cd` to the repo root, so they work from any working directory.
 
 ## Backups
 
